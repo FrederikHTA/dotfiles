@@ -47,6 +47,15 @@ This skill guides the creation of production-ready tests for Go applications. Fo
 12. Test files MUST be named after the source file under test, not after the function or method being tested
 13. Test functions SHOULD appear in the same order as the functions/methods they test in the source file
 
+## Turn important invariants into checked-in tests
+
+An invariant is a rule that must hold across valid scenarios and failure paths, not just a happy-path example. For any codebase, keep important invariants as repeatable, checked-in tests rather than comments, agent instructions, or one-off verification.
+
+- State the rule in observable terms: for example, replaying a request must not create a second resource, or a rejected operation must leave state unchanged.
+- Test at the cheapest layer that can actually violate the rule. Use a unit test for a pure rule, real persistence or messaging for guarantees that depend on them, and both sides of a service boundary when the invariant spans them. A mock must not implement the behavior the test claims to verify.
+- Exercise the cases most likely to break the rule, such as a retry, restart, invalid input, or concurrent update. Assert the actual outcome and relevant side effects, not just a success response. Reach for property-based tests or fuzzing when the rule applies across a wide input space.
+- Put the test in the repository's normal CI path. For a regression, where practical show it failing for the intended reason before the fix and passing afterward.
+
 ## Test Structure and Organization
 
 ### File Conventions
