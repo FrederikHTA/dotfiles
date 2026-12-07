@@ -10,16 +10,22 @@ From this checkout:
 bash ./symlinks.sh
 ```
 
-The script works from any checkout location. It selects the Zed config path for
-the host OS and links Neovim, IdeaVim, and the existing agent skills. Existing
+On Windows, run the PowerShell installer instead:
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -File .\symlinks.ps1
+```
+
+The installers work from any checkout location. They select the Zed config path
+for the host OS and link Neovim, IdeaVim, and the existing agent skills. Existing
 configs and conflicting symlinks are preserved as `.backup`, `.backup.1`, etc.;
-rerunning it leaves correct links alone.
+rerunning them leaves correct links alone.
 
 **Only macOS (`Darwin`) links `macos/sketchybar/` to `~/.config/sketchybar`.**
 Linux and Windows do not install, link, or configure any macOS desktop apps.
-The installer only creates links; it does not install software, start services,
-or change application preferences. Windows requires a Bash environment and
-permission to create symlinks.
+The installers only create links; they do not install software, start services,
+or change application preferences. Windows requires permission to create
+symlinks (Developer Mode or an elevated PowerShell session).
 
 ## macOS: SketchyBar + FlashSpace
 
