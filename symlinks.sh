@@ -67,7 +67,8 @@ create_symlink "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 # IdeaVim (JetBrains IDEs)
 create_symlink "$DOTFILES_DIR/.ideavimrc" "$HOME/.ideavimrc"
 
-# Agent Skills
+# Personal agent instructions and skills
+create_symlink "$DOTFILES_DIR/agents/AGENTS.md" "$HOME/AGENTS.md"
 create_symlink "$DOTFILES_DIR/skills" "$HOME/.agents/skills"
 
 echo "Dotfiles setup complete!"

@@ -55,6 +55,7 @@ New-DotfileSymlink (Join-Path $dotfilesDir 'zed\settings.json') (Join-Path $env:
 New-DotfileSymlink (Join-Path $dotfilesDir 'zed\keymap.json') (Join-Path $env:APPDATA 'Zed\keymap.json')
 New-DotfileSymlink (Join-Path $dotfilesDir 'nvim') (Join-Path $env:LOCALAPPDATA 'nvim')
 New-DotfileSymlink (Join-Path $dotfilesDir '.ideavimrc') (Join-Path $HOME '.ideavimrc')
+New-DotfileSymlink (Join-Path $dotfilesDir 'agents\AGENTS.md') (Join-Path $HOME 'AGENTS.md')
 New-DotfileSymlink (Join-Path $dotfilesDir 'skills') (Join-Path $HOME '.agents\skills')
 
 Write-Host 'Dotfiles setup complete!'

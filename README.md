@@ -1,6 +1,6 @@
 # Dotfiles
 
-Editor configuration and personal agent skills, plus a macOS-only SketchyBar setup.
+Editor configuration, personal agent instructions and skills, and a macOS-only SketchyBar setup.
 
 ## Link the configuration
 
@@ -26,6 +26,18 @@ Linux and Windows do not install, link, or configure any macOS desktop apps.
 The installers only create links; they do not install software, start services,
 or change application preferences. Windows requires permission to create
 symlinks (Developer Mode or an elevated PowerShell session).
+
+## Personal agent instructions
+
+Run the installer for your OS once per machine. It links
+[agents/AGENTS.md](agents/AGENTS.md) to `~/AGENTS.md` and [skills/](skills/)
+to `~/.agents/skills`. Pi reads the shared engineering principles for projects
+under your home directory. Keep instructions specific to a machine or workplace
+in separate files such as `~/.pi/agent/AGENTS.md` or a project’s own `AGENTS.md`.
+
+Edit the shared file in this repo, commit and push, then pull on your other
+machines. The links keep working after a pull. Run `/reload` in an existing Pi
+session or start a new one to pick up changes.
 
 ## macOS: SketchyBar + FlashSpace
 
