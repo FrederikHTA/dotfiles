@@ -41,14 +41,14 @@ session or start a new one to pick up changes.
 
 ## macOS: SketchyBar + FlashSpace
 
-The bar uses a Kanagawa wave-inspired palette and transparent, floating panels
-inspired by [wthrajat's dotfiles](https://github.com/wthrajat/dotfiles-mac).
+The full-width bar uses a Kanagawa wave-inspired palette, with a layout inspired
+by [Frank Carvajal's setup](https://frankcarv.com/blog/sketchy).
 
-- Left: FlashSpace workspaces (highlighted active workspace) and the focused app.
+- Left: separated, bordered FlashSpace workspace buttons (cream when active).
 - Right: Spotify song/artist while playing, weather in Celsius, volume, battery
   percentage, and date/time. Click the date to open Calendar.
-- Rectangle leaves 20 points between windows and around the visible bar pills;
-  the outer pills align with the 20-point window margins.
+- Rectangle adds no gaps between snapped windows or screen edges. The bar's
+  40-point top area remains reserved so windows don't sit underneath it.
 - Workspace/window shortcuts remain owned by FlashSpace and Rectangle. No new
   global keybindings or mouse controls are installed.
 
@@ -91,19 +91,18 @@ and reloads when the profile changes.
 
 ### Rectangle gaps
 
-Rectangle's 20-point gap applies to screen edges and between snapped windows.
-The visible 24-point pills are centered in the 40-point bar, so their bottom is
-32 points from the top of the screen. Reserve those 32 points separately; the
-window gap then leaves another 20 points below the pills. With the menu bar
-hidden, external displays need a 32-point top reservation. This MacBook already
-reserves 32 points for its notch, so it needs no additional reservation:
+Rectangle's gap size is 0, so snapped windows have no added spacing between
+one another or the screen edges. Reserve the bar's full 40-point height so
+windows don't sit underneath it. With the menu bar hidden, external displays
+need a 40-point top reservation. This MacBook already reserves 32 points for
+its notch, so it needs 8 additional points:
 
 ```sh
-defaults write com.knollsoft.Rectangle gapSize -float 20
+defaults write com.knollsoft.Rectangle gapSize -float 0
 defaults write com.knollsoft.Rectangle applyGapsToMaximize -int 1
 defaults write com.knollsoft.Rectangle skipGapTopEdge -bool false
-defaults write com.knollsoft.Rectangle screenEdgeGapTop -int 32
-defaults write com.knollsoft.Rectangle screenEdgeGapTopNotch -int 0
+defaults write com.knollsoft.Rectangle screenEdgeGapTop -int 40
+defaults write com.knollsoft.Rectangle screenEdgeGapTopNotch -int 8
 defaults write com.knollsoft.Rectangle screenEdgeGapLeft -int 0
 defaults write com.knollsoft.Rectangle screenEdgeGapRight -int 0
 defaults write com.knollsoft.Rectangle screenEdgeGapBottom -int 0
@@ -111,8 +110,8 @@ defaults write com.knollsoft.Rectangle screenEdgeGapBottom -int 0
 
 The notch-specific value replaces the regular top reservation on notched
 displays. These are logical points, not physical Retina pixels. If the bar
-changes, use `max(0, visible pill bottom - macOS reserved top inset)` for each
-display type; the inset is `NSScreen.frame.maxY - NSScreen.visibleFrame.maxY`.
+changes, use `max(0, bar bottom - macOS reserved top inset)` for each display
+type; the inset is `NSScreen.frame.maxY - NSScreen.visibleFrame.maxY`.
 
 Quit and reopen Rectangle, then re-snap existing windows. These gaps apply to
 Rectangle layouts, not manual dragging or native macOS fullscreen.
@@ -131,7 +130,7 @@ Weather uses [wttr.in](https://wttr.in/) without an API key and refreshes every
 30 minutes and on wake. It is set to Aarhus, Denmark; requests disclose your IP
 address to the service. To choose another city, edit the URL in
 `macos/sketchybar/plugins/weather.sh` (encode spaces as `%20`), then reload the
-bar. If the service is unavailable, the pill shows `Weather --°C`.
+bar. If the service is unavailable, the widget shows `Weather --°C`.
 
 ### Editing
 

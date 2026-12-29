@@ -29,8 +29,8 @@ assert_style() {
 }
 
 assert_style '' 'Deep Work' "label.color=$ACTIVE_TEXT_COLOR" background.drawing=on "background.color=$TEXT_COLOR"
-assert_style '' Browser "label.color=$MUTED_COLOR" background.drawing=off
+assert_style '' Browser "label.color=$MUTED_COLOR" background.drawing=on "background.color=$ITEM_COLOR"
 assert_style Coding Coding "label.color=$ACTIVE_TEXT_COLOR" background.drawing=on "background.color=$TEXT_COLOR"
-assert_style Coding Browser "label.color=$MUTED_COLOR" background.drawing=off
+assert_style Coding Browser "label.color=$MUTED_COLOR" background.drawing=on "background.color=$ITEM_COLOR"
 assert_style 'Deep Work' 'Deep Work' "label.color=$ACTIVE_TEXT_COLOR" background.drawing=on "background.color=$TEXT_COLOR"
 printf 'PASS: FlashSpace startup, event, deselection, and multiword-name checks\n'

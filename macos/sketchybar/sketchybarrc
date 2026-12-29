@@ -4,10 +4,9 @@ CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
 PLUGIN_DIR="$CONFIG_DIR/plugins"
 . "$CONFIG_DIR/colors.sh"
 
-# Keep the 40-point footprint used by Rectangle; only the pills are visible.
-# The clock's 5-point item padding completes the 20-point right margin.
+# Rectangle reserves space for the full 40-point bar.
 sketchybar --bar position=top height=40 color="$BAR_COLOR" blur_radius=0 \
-  topmost=window font_smoothing=on shadow=off padding_left=20 padding_right=15
+  topmost=window font_smoothing=on shadow=off padding_left=10 padding_right=5
 
 default=(
   padding_left=5
@@ -32,10 +31,8 @@ sketchybar --default "${default[@]}"
 
 sketchybar --add event flashspace_workspace_change
 SID=1
-WORKSPACES=()
 while IFS= read -r workspace; do
   printf -v workspace_arg '%q' "$workspace"
-  WORKSPACES+=("flashspace.$SID")
   sketchybar --add item flashspace.$SID left \
     --set flashspace.$SID \
       icon.drawing=off \
@@ -43,25 +40,13 @@ while IFS= read -r workspace; do
       label.color="$MUTED_COLOR" \
       label.padding_left=8 \
       label.padding_right=8 \
-      padding_left=0 padding_right=0 \
-      background.drawing=off background.height=20 background.border_width=0 \
+      padding_left=3 padding_right=3 \
+      background.drawing=on background.color="$ITEM_COLOR" \
       script="\"$PLUGIN_DIR/flashspace.sh\" $workspace_arg" \
       click_script="flashspace workspace --number $SID" \
     --subscribe flashspace.$SID flashspace_workspace_change
   SID=$((SID + 1))
 done < <(flashspace list-workspaces)
-
-if [ ${#WORKSPACES[@]} -gt 0 ]; then
-  sketchybar --add bracket workspaces "${WORKSPACES[@]}" \
-    --set workspaces background.drawing=on \
-      background.padding_left=4 background.padding_right=4
-fi
-
-sketchybar --add item front_app left \
-  --set front_app icon.drawing=off \
-    label.font="Helvetica Neue:Bold:13.0" \
-    padding_left=10 script="$PLUGIN_DIR/front_app.sh" \
-  --subscribe front_app front_app_switched
 
 # Right-side items are added from the outside in.
 sketchybar --add item clock right \

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Translucent indigo and warm cream complement the Kanagawa wave wallpaper.
-BAR_COLOR=0x00000000
+# Dark indigo and warm cream complement the Kanagawa wave wallpaper.
+BAR_COLOR=0xf0241d3f
 ITEM_COLOR=0xc0241d3f
 BORDER_COLOR=0x806b5184
 TEXT_COLOR=0xfff2dfce

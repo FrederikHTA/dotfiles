@@ -22,14 +22,21 @@ assert_contains() {
   fi
 }
 
-assert_contains 'position=top height=40 color=0x00000000 blur_radius=0'
-assert_contains 'topmost=window font_smoothing=on shadow=off padding_left=20 padding_right=15'
+assert_contains 'position=top height=40 color=0xf0241d3f blur_radius=0'
+assert_contains 'topmost=window font_smoothing=on shadow=off padding_left=10 padding_right=5'
 assert_contains '--add item flashspace.1 left'
 assert_contains 'label=Deep Work'
 assert_contains 'flashspace workspace --number 1'
+assert_contains 'padding_left=3 padding_right=3 background.drawing=on background.color=0xc0241d3f'
 assert_contains '--subscribe flashspace.1 flashspace_workspace_change'
-assert_contains '--add bracket workspaces flashspace.1 flashspace.2'
-assert_contains '--add item front_app left'
+if [[ "$output" == *'--add bracket workspaces'* ]]; then
+  printf 'FAIL: workspace buttons were grouped into a shared bracket\n' >&2
+  exit 1
+fi
+if [[ "$output" == *'front_app'* ]]; then
+  printf 'FAIL: focused-app item is still configured\n' >&2
+  exit 1
+fi
 assert_contains '--add item clock right'
 assert_contains 'click_script=open -a Calendar'
 assert_contains '--add item battery right'
@@ -41,8 +48,8 @@ assert_contains '--subscribe weather system_woke'
 
 export MOCK_WORKSPACES=''
 output=$(bash "$CONFIG_DIR/sketchybarrc")
-if [[ "$output" == *'--add bracket workspaces'* ]]; then
-  printf 'FAIL: empty workspace list created a bracket\n' >&2
+if [[ "$output" == *'--add item flashspace.'* ]]; then
+  printf 'FAIL: empty workspace list created buttons\n' >&2
   exit 1
 fi
-printf 'PASS: floating layout, workspace integration, and widgets\n'
+printf 'PASS: full-width layout, workspace integration, and widgets\n'
