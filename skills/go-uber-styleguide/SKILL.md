@@ -17,3 +17,9 @@ rg -n '^#{2,4} ' references/uber-go-style-guide.md
 ```
 
 Resolve the reference path relative to this skill directory. The guide and its [license](LICENSE) are from [uber-go/guide](https://github.com/uber-go/guide).
+
+## Return-value readability
+
+Prioritize readability when choosing function signatures. Name result parameters when their roles are not obvious from their types—especially multiple results of the same type, or a boolean whose meaning is something specific like `ok`. For example, prefer `(value T, ok bool)` or `(failureCode, failureMessage string)` over bare types when those names clarify the contract.
+
+Result names document the function's results; they do not create named fields at call sites. Callers should still use descriptive local names. Keep return statements explicit (`return value, ok`); named results are not a reason to use naked returns.
